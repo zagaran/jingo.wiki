@@ -7,3 +7,8 @@ pm2 start jingo -- -c [CONFIG_FILE_FILEPATH]
 pm2 startup systemd  # Then paste the output of this command like it tells you to
 pm2 save
 ```
+
+There seems to be a memory leak in jingo.  Restarting jingo doesn't seem to help, but restarting nginx does:
+```bash
+$ sudo systemctl restart nginx
+```
